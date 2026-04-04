@@ -1,17 +1,17 @@
 const PAGE_CONFIG = {
 	home: {
-		title: "TGS | Inicio",
-		description: "Sistema de gestion TGS para reservas y torneos.",
+		title: "OutSide | Inicio",
+		description: "OutSide: plataforma para reservas de canchas, promociones y torneos en Barranquilla.",
 		navActive: "inicio"
 	},
 	user: {
-		title: "TGS | Usuario",
-		description: "Vista de usuario para gestionar reservas y consultar informacion.",
+		title: "OutSide | Reservas",
+		description: "OutSide usuario: gestiona tus reservas, canchas disponibles y horarios mas solicitados.",
 		navActive: "reservas"
 	},
 	admin: {
-		title: "TGS | Administracion",
-		description: "Panel administrativo para controlar reservas, torneos y configuraciones.",
+		title: "OutSide | Administracion",
+		description: "OutSide admin: panel para controlar reservas, torneos, costos y promociones vigentes.",
 		navActive: "torneos"
 	}
 };
@@ -79,7 +79,7 @@ function buildFooter() {
 	const year = new Date().getFullYear();
 	return `
 		<footer class="site-footer">
-			<p>&copy; ${year} TGS. Todos los derechos reservados.</p>
+			<p>&copy; ${year} OutSide. Todos los derechos reservados.</p>
 		</footer>
 	`;
 }
@@ -89,11 +89,19 @@ function mountSharedLayout(page = "home") {
 
 	document.title = pageData.title;
 	ensureMeta("description", pageData.description);
+	ensureMeta("application-name", "OutSide");
+	ensureMeta("author", "OutSide Team");
+	ensureMeta("keywords", "reservas, canchas, torneos, barranquilla, outside");
+	ensureMeta("theme-color", "#4c9b58");
 
 	document.body.classList.add("layout-ready");
 
-	const main = document.querySelector("main");
-	if (!main) return;
+	let main = document.querySelector("main");
+	if (!main) {
+		main = document.createElement("main");
+		main.innerHTML = '<section class="page-card"><h2>Bienvenido a OutSide</h2><p>Gestiona tus reservas y torneos desde un solo lugar.</p></section>';
+		document.body.appendChild(main);
+	}
 
 	if (!document.querySelector(".site-header")) {
 		main.insertAdjacentHTML("beforebegin", buildHeader(pageData.navActive));
