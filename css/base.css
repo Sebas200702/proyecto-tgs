@@ -164,7 +164,7 @@ main,
 .icon-btn svg {
 	width: 16px;
 	height: 16px;
-	stroke: currentColor;
+	stroke: currentcolor;
 	fill: none;
 	stroke-width: 1.85;
 	stroke-linecap: round;
