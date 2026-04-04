@@ -6,11 +6,11 @@ const PAGE_CONFIG = {
 	},
 	user: {
 		title: "OutSide | Reservas",
-		description: "OutSide usuario: gestiona tus reservas, canchas disponibles y horarios mas solicitados.",
+		description: "OutSide usuario: gestiona tus reservas, canchas disponibles y horarios más solicitados.",
 		navActive: "reservas"
 	},
 	admin: {
-		title: "OutSide | Administracion",
+		title: "OutSide | Administración",
 		description: "OutSide admin: panel para controlar reservas, torneos, costos y promociones vigentes.",
 		navActive: "torneos"
 	}
