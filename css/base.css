@@ -66,9 +66,8 @@ body {
 }
 
 .site-header__inner,
-main,
 .site-footer {
-	width: min(1180px, 94%);
+	width: min(1180px, 100%);
 	margin: 0 auto;
 }
 
@@ -190,16 +189,32 @@ main,
 
 main {
 	flex: 1;
-	padding: 2rem 0;
+	background: url(/Images/Background.png) no-repeat center center fixed;
+	background-size: cover;
 }
 
 .page-card {
-	background: #fff;
-	border: 1px solid var(--border-color);
-	border-radius: var(--radius-lg);
 	padding: 1.2rem;
-	box-shadow: var(--shadow-sm);
-	max-width: 700px;
+	width: 100%;
+	height: 80vh;
+	text-align: center;
+    position: absolute;
+	top:20%;
+}
+h1 {
+	font-size: 110px;
+	margin: 0;
+	color: var(--color-emphasis-50);
+}
+h2 {
+	font-size: 32px;
+	margin: 0;
+	color: var(--color-emphasis-100);
+}
+.description {
+	font-size: 32px;
+	margin: 0.5rem 0 0;
+	color: var(--color-emphasis-100);
 }
 
 .site-footer {
